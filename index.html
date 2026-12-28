@@ -3,86 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AR Management – Mannequins indépendants à Paris</title>
-<meta name="description" content="AR Management accompagne des mannequins indépendants à Paris, sur la Côte d'Azur et à Bruxelles. Fiches, books et demande de booking avec réponse sous 24 h.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://*.book.fr; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AR Management – Mannequins indépendantes à Paris</title>
+<meta name="description" content="AR Management accompagne des mannequins indépendantes à Paris, sur la Côte d'Azur et à Bruxelles. Portraits, mensurations, books et demande de booking.">
 <link rel="canonical" href="https://ar-mgmt.fr/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AR Management – Mannequins indépendants à Paris">
-<meta property="og:description" content="Des nouveaux visages, un seul interlocuteur. Demande de booking avec réponse sous 24 h.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="AR Management">
+<meta property="og:title" content="AR Management – Mannequins indépendantes à Paris">
+<meta property="og:description" content="Des nouveaux visages, un seul interlocuteur. Demande de booking avec réponse sous 24 h en semaine.">
 <meta property="og:url" content="https://ar-mgmt.fr/">
+<meta property="og:image" content="https://ar-mgmt.fr/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AR Management. Des nouveaux visages. Un seul interlocuteur.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"AR Management","url":"https://ar-mgmt.fr","email":"contact@ar-mgmt.fr","identifier":"94440073800026","description":"Management de mannequins indépendants à Paris, sur la Côte d'Azur et à Bruxelles."}
+{"@context":"https://schema.org","@type":"Organization","name":"AR Management","url":"https://ar-mgmt.fr/","logo":"https://ar-mgmt.fr/apple-touch-icon.png","image":"https://ar-mgmt.fr/partage.png","email":"contact@ar-mgmt.fr","identifier":{"@type":"PropertyValue","propertyID":"SIRET","value":"94440073800026"},"areaServed":["Paris","Côte d'Azur","Bruxelles"],"description":"Management de mannequins indépendantes à Paris, sur la Côte d'Azur et à Bruxelles."}
 </script>
 </head>
 <body>
-<a class="skip" href="#fiches">Aller au contenu</a>
+<a class="skip" href="#mannequins">Aller au contenu</a>
 
 <header class="bar">
-  <a class="logo" href="#top" aria-label="AR Management, accueil"><span class="ar">AR</span><span class="mg">Management</span></a>
+  <a class="logo" href="#top"><span class="ar">AR</span> <span class="mg">Management</span></a>
   <nav aria-label="Navigation principale">
     <a href="#mannequins">Mannequins</a>
-    <a href="#cadre">Cadre de travail</a>
-    <a class="cta" href="#booking">Demander un booking</a>
+    <a href="#cadre">Cadre</a>
+    <a href="#booking">Booking</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero" aria-labelledby="titre">
-    <h1 id="titre">Des nouveaux visages.<br>Un seul interlocuteur.</h1>
-    <div class="intro">
-      <p>AR Management accompagne des mannequins indépendantes à Paris, sur la Côte d'Azur et à Bruxelles. Vous décrivez votre projet, je réponds sous 24 h avec une proposition écrite.</p>
-      <a class="btn" href="#booking">Demander un booking</a>
-    </div>
+    <h1 id="titre">Des nouveaux visages. <br>Un seul interlocuteur.</h1>
+    <p>AR Management accompagne des mannequins indépendantes à Paris, sur la Côte d'Azur et à Bruxelles. Vous décrivez votre projet, je réponds sous 24 h en semaine avec une proposition écrite.</p>
   </section>
 
-  <section id="mannequins" class="roster" aria-label="Les mannequins">
-    <div class="strip-head">
-      <p>Chaque portrait ouvre le book complet.</p>
-      <div class="ctl">
-        <button type="button" data-dir="-1" aria-label="Mannequins précédentes">←</button>
-        <button type="button" data-dir="1" aria-label="Mannequins suivantes">→</button>
+  <section id="mannequins" class="roster" aria-labelledby="t-mannequins">
+    <h2 id="t-mannequins" class="vh">Les mannequins</h2>
+    <div class="tools" hidden>
+      <div class="filters" role="group" aria-label="Filtrer les mannequins">
+        <label>Taille <select id="f-taille"><option value="">Toutes</option><option value="170">170 cm et plus</option><option value="172">172 cm et plus</option><option value="175">175 cm et plus</option></select></label>
+        <label>Cheveux <select id="f-cheveux"><option value="">Tous</option></select></label>
+        <label>Yeux <select id="f-yeux"><option value="">Tous</option></select></label>
+        <label>Confection <select id="f-confection"><option value="">Toutes</option></select></label>
+        <button type="button" class="reset" hidden>Effacer les filtres</button>
+      </div>
+      <div class="views" role="group" aria-label="Affichage">
+        <button type="button" data-view="portraits" aria-pressed="true">Portraits</button>
+        <button type="button" data-view="tableau" aria-pressed="false">Tableau</button>
       </div>
     </div>
-    <ul class="strip" tabindex="0" aria-label="Portraits des mannequins, défilement horizontal">
-<li style="--i:0"><a href="https://charlotte-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://charlotte-model.book.fr/files/1/207412/g_20_qv0UuaiDaWcK.jpg" alt="Portrait de Charlotte" width="800" height="1200" referrerpolicy="no-referrer"></span><span class="nm">Charlotte</span><span class="mt">Paris, 24 ans</span></a></li>
-<li style="--i:1"><a href="https://ava-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://ava-model.book.fr/files/1/207413/g_20_2OjxVFPHi6BG.jpg" alt="Portrait de Ava" width="800" height="1200" referrerpolicy="no-referrer"></span><span class="nm">Ava</span><span class="mt">Paris, 23 ans</span></a></li>
-<li style="--i:2"><a href="https://chloe-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://chloe-model.book.fr/files/1/207419/g_20_U1gd8gUuUOg4.jpg" alt="Portrait de Chloé" width="800" height="1200" referrerpolicy="no-referrer"></span><span class="nm">Chloé</span><span class="mt">Paris, 24 ans</span></a></li>
-<li style="--i:3"><a href="https://roxane.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://roxane.book.fr/files/1/206461/g_20_qpwnh83ZBZH6.jpg" alt="Portrait de Roxane" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Roxane</span><span class="mt">Paris, 24 ans</span></a></li>
-<li style="--i:4"><a href="https://myriam-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://myriam-model.book.fr/files/1/206455/g_20_XpcNRSeNTnrE.jpg" alt="Portrait de Myriam" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Myriam</span><span class="mt">Paris, 19 ans</span></a></li>
-<li style="--i:5"><a href="https://keira-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://keira-model.book.fr/files/1/207420/g_20_OA4JZJ0URybz.jpg" alt="Portrait de Keira" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Keira</span><span class="mt">Bruxelles / Paris, 18 ans</span></a></li>
-<li style="--i:6"><a href="https://anais-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://anais-model.book.fr/files/1/207447/g_20_phgvu0nCRDDp.jpg" alt="Portrait de Anaïs" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Anaïs</span><span class="mt">Monaco / Paris, 25 ans</span></a></li>
-<li style="--i:7"><a href="https://daria-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://daria-model.book.fr/files/1/207115/g_20_U1QXRlJI0E4X.jpg" alt="Portrait de Daria" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Daria</span><span class="mt">Paris, 23 ans</span></a></li>
-<li style="--i:8"><a href="https://slava-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://slava-model.book.fr/files/1/207410/g_20_axLraz4A2jnE.jpg" alt="Portrait de Slava" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Slava</span><span class="mt">Paris</span></a></li>
-<li style="--i:9"><a href="https://uliana-model.book.fr" target="_blank" rel="noopener"><span class="ph"><img src="https://uliana-model.book.fr/files/1/207411/g_20_mTLzvNTEjCJL.jpg" alt="Portrait de Uliana" width="800" height="1200" referrerpolicy="no-referrer" loading="lazy"></span><span class="nm">Uliana</span><span class="mt">Paris</span></a></li>
-        </ul>
-  </section>
+    <p class="hint" hidden>Chaque portrait ouvre le book. Le bouton + ajoute la mannequin à votre demande.</p>
+    <p id="count" class="vh" role="status"></p>
+    <p class="empty" hidden>Aucune mannequin ne correspond à ces critères. Élargissez un filtre ou <a href="#booking">décrivez votre recherche</a>.</p>
 
-  <section id="fiches" class="sheet" aria-labelledby="t-fiches">
-    <h2 id="t-fiches">Mensurations</h2>
+    <!-- Pour ajouter une mannequin : copier un bloc <li class="card">. Le tableau, les filtres et le formulaire se mettent à jour seuls. -->
+    <ul class="wall">
+      <li class="card" data-nom="Charlotte" data-ville="Paris" data-age="24">
+        <a class="book" href="https://charlotte-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://charlotte-model.book.fr/files/1/207412/g_20_qv0UuaiDaWcK.jpg" alt="Portrait de Charlotte" width="800" height="1200" referrerpolicy="no-referrer" decoding="async" fetchpriority="high"></span>
+          <span class="nm">Charlotte</span>
+          <span class="mt">Paris, 24 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Charlotte</span></summary><dl><div><dt>Taille</dt><dd>175 cm</dd></div><div><dt>Poids</dt><dd>58 kg</dd></div><div><dt>Poitrine</dt><dd>81</dd></div><div><dt>Tour de taille</dt><dd>70</dd></div><div><dt>Hanches</dt><dd>91</dd></div><div><dt>Pointure</dt><dd>41</dd></div><div><dt>Confection</dt><dd>36</dd></div><div><dt>Yeux</dt><dd>Verts</dd></div><div><dt>Cheveux</dt><dd>Blonds</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Ava" data-ville="Paris" data-age="23">
+        <a class="book" href="https://ava-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://ava-model.book.fr/files/1/207413/g_20_2OjxVFPHi6BG.jpg" alt="Portrait d’Ava" width="800" height="1200" referrerpolicy="no-referrer" decoding="async"></span>
+          <span class="nm">Ava</span>
+          <span class="mt">Paris, 23 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> d’Ava</span></summary><dl><div><dt>Taille</dt><dd>172 cm</dd></div><div><dt>Poids</dt><dd>54 kg</dd></div><div><dt>Poitrine</dt><dd>82</dd></div><div><dt>Tour de taille</dt><dd>63</dd></div><div><dt>Hanches</dt><dd>90</dd></div><div><dt>Pointure</dt><dd>39</dd></div><div><dt>Confection</dt><dd>36</dd></div><div><dt>Yeux</dt><dd>Bleus</dd></div><div><dt>Cheveux</dt><dd>Blonds</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Chloé" data-ville="Paris" data-age="24">
+        <a class="book" href="https://chloe-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://chloe-model.book.fr/files/1/207419/g_20_U1gd8gUuUOg4.jpg" alt="Portrait de Chloé" width="800" height="1200" referrerpolicy="no-referrer" decoding="async"></span>
+          <span class="nm">Chloé</span>
+          <span class="mt">Paris, 24 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Chloé</span></summary><dl><div><dt>Taille</dt><dd>170 cm</dd></div><div><dt>Poids</dt><dd>54 kg</dd></div><div><dt>Poitrine</dt><dd>73</dd></div><div><dt>Tour de taille</dt><dd>65</dd></div><div><dt>Hanches</dt><dd>95</dd></div><div><dt>Pointure</dt><dd>38</dd></div><div><dt>Confection</dt><dd>36</dd></div><div><dt>Yeux</dt><dd>Marron</dd></div><div><dt>Cheveux</dt><dd>Bruns</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Roxane" data-ville="Paris" data-age="24">
+        <a class="book" href="https://roxane.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://roxane.book.fr/files/1/206461/g_20_qpwnh83ZBZH6.jpg" alt="Portrait de Roxane" width="800" height="1200" referrerpolicy="no-referrer" decoding="async"></span>
+          <span class="nm">Roxane</span>
+          <span class="mt">Paris, 24 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Roxane</span></summary><dl><div><dt>Taille</dt><dd>175 cm</dd></div><div><dt>Poids</dt><dd>50 kg</dd></div><div><dt>Poitrine</dt><dd>85</dd></div><div><dt>Tour de taille</dt><dd>65</dd></div><div><dt>Hanches</dt><dd>90</dd></div><div><dt>Pointure</dt><dd>39</dd></div><div><dt>Confection</dt><dd>36</dd></div><div><dt>Yeux</dt><dd>Bleus</dd></div><div><dt>Cheveux</dt><dd>Blonds</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Myriam" data-ville="Paris" data-age="19">
+        <a class="book" href="https://myriam-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://myriam-model.book.fr/files/1/206455/g_20_XpcNRSeNTnrE.jpg" alt="Portrait de Myriam" width="800" height="1200" referrerpolicy="no-referrer" decoding="async"></span>
+          <span class="nm">Myriam</span>
+          <span class="mt">Paris, 19 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Myriam</span></summary><dl><div><dt>Taille</dt><dd>172 cm</dd></div><div><dt>Poids</dt><dd>50 kg</dd></div><div><dt>Poitrine</dt><dd>82</dd></div><div><dt>Tour de taille</dt><dd>64</dd></div><div><dt>Hanches</dt><dd>90</dd></div><div><dt>Confection</dt><dd>34</dd></div><div><dt>Yeux</dt><dd>Marron</dd></div><div><dt>Cheveux</dt><dd>Châtains</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Keira" data-ville="Bruxelles / Paris" data-age="18">
+        <a class="book" href="https://keira-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://keira-model.book.fr/files/1/207420/g_20_OA4JZJ0URybz.jpg" alt="Portrait de Keira" width="800" height="1200" referrerpolicy="no-referrer" decoding="async" loading="lazy"></span>
+          <span class="nm">Keira</span>
+          <span class="mt">Bruxelles / Paris, 18 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Keira</span></summary><dl><div><dt>Taille</dt><dd>175 cm</dd></div><div><dt>Poids</dt><dd>54 kg</dd></div><div><dt>Poitrine</dt><dd>83</dd></div><div><dt>Tour de taille</dt><dd>62</dd></div><div><dt>Hanches</dt><dd>90</dd></div><div><dt>Pointure</dt><dd>40</dd></div><div><dt>Confection</dt><dd>36</dd></div><div><dt>Yeux</dt><dd>Marron</dd></div><div><dt>Cheveux</dt><dd>Blonds</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Anaïs" data-ville="Monaco / Paris" data-age="25">
+        <a class="book" href="https://anais-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://anais-model.book.fr/files/1/207447/g_20_phgvu0nCRDDp.jpg" alt="Portrait d’Anaïs" width="800" height="1200" referrerpolicy="no-referrer" decoding="async" loading="lazy"></span>
+          <span class="nm">Anaïs</span>
+          <span class="mt">Monaco / Paris, 25 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> d’Anaïs</span></summary><dl><div><dt>Taille</dt><dd>172 cm</dd></div><div><dt>Poids</dt><dd>52 kg</dd></div><div><dt>Poitrine</dt><dd>82</dd></div><div><dt>Tour de taille</dt><dd>62</dd></div><div><dt>Hanches</dt><dd>89</dd></div><div><dt>Pointure</dt><dd>39</dd></div><div><dt>Confection</dt><dd>34</dd></div><div><dt>Yeux</dt><dd>Marron</dd></div><div><dt>Cheveux</dt><dd>Bruns</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Daria" data-ville="Paris" data-age="23">
+        <a class="book" href="https://daria-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://daria-model.book.fr/files/1/207115/g_20_U1QXRlJI0E4X.jpg" alt="Portrait de Daria" width="800" height="1200" referrerpolicy="no-referrer" decoding="async" loading="lazy"></span>
+          <span class="nm">Daria</span>
+          <span class="mt">Paris, 23 ans</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Daria</span></summary><dl><div><dt>Taille</dt><dd>172 cm</dd></div><div><dt>Poids</dt><dd>57 kg</dd></div><div><dt>Poitrine</dt><dd>84</dd></div><div><dt>Tour de taille</dt><dd>62</dd></div><div><dt>Hanches</dt><dd>90</dd></div><div><dt>Pointure</dt><dd>39</dd></div><div><dt>Confection</dt><dd>36</dd></div><div><dt>Yeux</dt><dd>Noisette</dd></div><div><dt>Cheveux</dt><dd>Bruns</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Slava" data-ville="Paris" data-age="">
+        <a class="book" href="https://slava-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://slava-model.book.fr/files/1/207410/g_20_axLraz4A2jnE.jpg" alt="Portrait de Slava" width="800" height="1200" referrerpolicy="no-referrer" decoding="async" loading="lazy"></span>
+          <span class="nm">Slava</span>
+          <span class="mt">Paris</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> de Slava</span></summary><dl><div><dt>Taille</dt><dd>170 cm</dd></div><div><dt>Poids</dt><dd>55 kg</dd></div><div><dt>Poitrine</dt><dd>86</dd></div><div><dt>Tour de taille</dt><dd>60</dd></div><div><dt>Hanches</dt><dd>90</dd></div><div><dt>Pointure</dt><dd>39</dd></div><div><dt>Confection</dt><dd>36</dd></div></dl></details>
+      </li>
+      <li class="card" data-nom="Uliana" data-ville="Paris" data-age="">
+        <a class="book" href="https://uliana-model.book.fr" target="_blank" rel="noopener">
+          <span class="ph"><img src="https://uliana-model.book.fr/files/1/207411/g_20_mTLzvNTEjCJL.jpg" alt="Portrait d’Uliana" width="800" height="1200" referrerpolicy="no-referrer" decoding="async" loading="lazy"></span>
+          <span class="nm">Uliana</span>
+          <span class="mt">Paris</span>
+          <span class="vh">, ouvrir le book dans un nouvel onglet</span>
+        </a>
+        <details><summary>Mensurations<span class="vh"> d’Uliana</span></summary><dl><div><dt>Taille</dt><dd>165 cm</dd></div><div><dt>Poids</dt><dd>47 kg</dd></div><div><dt>Poitrine</dt><dd>82</dd></div><div><dt>Tour de taille</dt><dd>60</dd></div><div><dt>Hanches</dt><dd>88</dd></div><div><dt>Pointure</dt><dd>39</dd></div><div><dt>Confection</dt><dd>34</dd></div><div><dt>Yeux</dt><dd>Bleu-gris</dd></div><div><dt>Cheveux</dt><dd>Blonds</dd></div></dl></details>
+      </li>
+    </ul>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Tableau des mensurations" hidden></div>
     <p class="note">Tailles en centimètres, poids en kilogrammes. Les valeurs de chaque book font foi.</p>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Tableau des mensurations">
-      <table>
-        <thead><tr><th scope="col">Prénom</th><th scope="col">Ville</th><th scope="col">Âge</th><th scope="col">Taille</th><th scope="col">Poids</th><th scope="col">Poitrine</th><th scope="col">Tour de taille</th><th scope="col">Hanches</th><th scope="col">Pointure</th><th scope="col">Confection</th><th scope="col">Yeux</th><th scope="col">Cheveux</th></tr></thead>
-        <tbody>
-<tr><th scope="row"><a href="https://charlotte-model.book.fr" target="_blank" rel="noopener">Charlotte</a></th><td>Paris</td><td>24</td><td>175</td><td>58</td><td>81</td><td>70</td><td>91</td><td>41</td><td>36</td><td>Verts</td><td>Blonds</td></tr>
-<tr><th scope="row"><a href="https://ava-model.book.fr" target="_blank" rel="noopener">Ava</a></th><td>Paris</td><td>23</td><td>172</td><td>54</td><td>82</td><td>63</td><td>90</td><td>39</td><td>36</td><td>Bleus</td><td>Blonds</td></tr>
-<tr><th scope="row"><a href="https://chloe-model.book.fr" target="_blank" rel="noopener">Chloé</a></th><td>Paris</td><td>24</td><td>170</td><td>54</td><td>73</td><td>65</td><td>95</td><td>38</td><td>36</td><td>Marron</td><td>Bruns</td></tr>
-<tr><th scope="row"><a href="https://roxane.book.fr" target="_blank" rel="noopener">Roxane</a></th><td>Paris</td><td>24</td><td>175</td><td>50</td><td>85</td><td>65</td><td>90</td><td>39</td><td>36</td><td>Bleus</td><td>Blonds</td></tr>
-<tr><th scope="row"><a href="https://myriam-model.book.fr" target="_blank" rel="noopener">Myriam</a></th><td>Paris</td><td>19</td><td>172</td><td>50</td><td>82</td><td>64</td><td>90</td><td>–</td><td>34</td><td>Marron</td><td>Châtains</td></tr>
-<tr><th scope="row"><a href="https://keira-model.book.fr" target="_blank" rel="noopener">Keira</a></th><td>Bruxelles / Paris</td><td>18</td><td>175</td><td>54</td><td>83</td><td>62</td><td>90</td><td>40</td><td>36</td><td>Marron</td><td>Blonds</td></tr>
-<tr><th scope="row"><a href="https://anais-model.book.fr" target="_blank" rel="noopener">Anaïs</a></th><td>Monaco / Paris</td><td>25</td><td>172</td><td>52</td><td>82</td><td>62</td><td>89</td><td>39</td><td>34</td><td>Marron</td><td>Bruns</td></tr>
-<tr><th scope="row"><a href="https://daria-model.book.fr" target="_blank" rel="noopener">Daria</a></th><td>Paris</td><td>23</td><td>172</td><td>57</td><td>84</td><td>62</td><td>90</td><td>39</td><td>36</td><td>Noisette</td><td>Bruns</td></tr>
-<tr><th scope="row"><a href="https://slava-model.book.fr" target="_blank" rel="noopener">Slava</a></th><td>Paris</td><td>–</td><td>170</td><td>55</td><td>86</td><td>60</td><td>90</td><td>39</td><td>36</td><td>–</td><td>–</td></tr>
-<tr><th scope="row"><a href="https://uliana-model.book.fr" target="_blank" rel="noopener">Uliana</a></th><td>Paris</td><td>–</td><td>165</td><td>47</td><td>82</td><td>60</td><td>88</td><td>39</td><td>34</td><td>Bleu-gris</td><td>Blonds</td></tr>
-        </tbody>
-      </table>
-    </div>
   </section>
 
   <section id="cadre" class="frame" aria-labelledby="t-cadre">
@@ -99,56 +179,61 @@
     <div class="b-intro">
       <h2 id="t-booking">Demande de booking</h2>
       <p>Plus la demande est précise, plus la réponse est rapide. Réponse sous 24 h en semaine.</p>
-      <p class="alt">Vous préférez écrire directement ? <a href="mailto:contact@ar-mgmt.fr">contact@ar-mgmt.fr</a></p>
+      <p>Vous préférez écrire directement ? <a href="mailto:contact@ar-mgmt.fr">contact@ar-mgmt.fr</a></p>
     </div>
-    <form id="form" action="https://formsubmit.co/contact@ar-mgmt.fr" method="POST" novalidate>
+    <form id="form" action="https://formsubmit.co/contact@ar-mgmt.fr" method="POST">
       <input type="hidden" name="_subject" value="Demande de booking – ar-mgmt.fr">
       <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <div class="row">
-        <label>Nom<input name="nom" type="text" autocomplete="name" required></label>
-        <label>Structure ou pseudo <span class="opt">(facultatif)</span><input name="structure" type="text" autocomplete="organization"></label>
+      <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+
+      <div class="field" id="choix">
+        <label for="souhait">Mannequins souhaitées <span class="opt">(facultatif)</span></label>
+        <input id="souhait" name="mannequins" type="text" autocomplete="off">
       </div>
+
       <div class="row">
-        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-        <label>Lien vers votre travail<input name="portfolio" type="url" placeholder="Site ou Instagram" required></label>
-      </div>
-      <div class="row">
-        <label>Mannequin souhaitée
-          <select name="mannequin"><option>Pas de préférence</option><option>Charlotte</option><option>Ava</option><option>Chloé</option><option>Roxane</option><option>Myriam</option><option>Keira</option><option>Anaïs</option><option>Daria</option><option>Slava</option><option>Uliana</option></select>
-        </label>
-        <label>Type de projet
-          <select name="projet"><option>Shooting en studio</option><option>Shooting en extérieur</option><option>Argentique</option><option>Lookbook ou e-commerce</option><option>Défilé ou événement</option><option>Autre</option></select>
-        </label>
+        <div class="field"><label for="projet">Type de projet</label>
+          <select id="projet" name="projet"><option>Shooting en studio</option><option>Shooting en extérieur</option><option>Argentique</option><option>Lookbook ou e-commerce</option><option>Défilé ou événement</option><option>Autre</option></select></div>
+        <div class="field"><label for="usage">Usage des photos</label>
+          <select id="usage" name="usage"><option>Portfolio et réseaux sociaux</option><option>Commercial (marque, publicité, vente)</option><option>Édition ou exposition</option><option>À définir</option></select></div>
       </div>
       <div class="row three">
-        <label>Date souhaitée<input name="date" type="text" placeholder="Jour ou période"></label>
-        <label>Lieu<input name="lieu" type="text" placeholder="Ville ou adresse du studio"></label>
-        <label>Durée<select name="duree"><option>1 h</option><option>2 h</option><option>Demi-journée</option><option>Journée</option></select></label>
+        <div class="field"><label for="date">Date <span class="opt">(facultatif)</span></label><input id="date" name="date" type="text" placeholder="Jour ou période"></div>
+        <div class="field"><label for="duree">Durée</label><select id="duree" name="duree"><option>1 h</option><option>2 h</option><option>Demi-journée</option><option>Journée</option></select></div>
+        <div class="field"><label for="budget">Budget <span class="opt">(facultatif)</span></label><input id="budget" name="budget" type="text" placeholder="En euros, tout compris"></div>
+      </div>
+      <div class="field"><label for="lieu">Lieu <span class="opt">(facultatif)</span></label><input id="lieu" name="lieu" type="text" placeholder="Ville ou adresse du studio"></div>
+      <div class="field"><label for="message">Votre projet</label>
+        <textarea id="message" name="message" rows="5" placeholder="Univers, tenues prévues, références, ce que vous fournissez." required data-erreur="Décrivez votre projet en quelques mots."></textarea></div>
+
+      <div class="row">
+        <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name" required data-erreur="Indiquez votre nom."></div>
+        <div class="field"><label for="structure">Structure ou pseudo <span class="opt">(facultatif)</span></label><input id="structure" name="structure" type="text" autocomplete="organization"></div>
       </div>
       <div class="row">
-        <label>Budget proposé<input name="budget" type="text" placeholder="En euros, tout compris"></label>
-        <label>Usage des photos
-          <select name="usage"><option>Portfolio et réseaux sociaux</option><option>Commercial (marque, publicité, vente)</option><option>Édition ou exposition</option><option>À définir</option></select>
-        </label>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required data-erreur="Indiquez une adresse e-mail valide, par exemple nom@domaine.fr."></div>
+        <div class="field"><label for="portfolio">Lien vers votre travail</label><input id="portfolio" name="portfolio" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="Site ou @instagram" required data-erreur="Indiquez un site ou un compte Instagram."></div>
       </div>
-      <label>Votre projet
-        <textarea name="message" rows="6" placeholder="Univers, tenues prévues, références, ce que vous fournissez." required></textarea>
-      </label>
+
       <div class="send">
-        <button class="btn solid" type="submit">Envoyer la demande</button>
-        <p id="status" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Envoyer la demande</button>
+        <p class="privacy">Vos informations servent uniquement à répondre à cette demande. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
       </div>
+      <p id="status" role="status" tabindex="-1"></p>
     </form>
   </section>
 </main>
 
+<div class="pickbar" role="region" aria-label="Votre sélection" hidden>
+  <p></p>
+  <a class="btn" href="#booking">Demander un booking</a>
+</div>
+
 <footer class="foot">
-  <div class="logo static"><span class="ar">AR</span><span class="mg">Management</span></div>
+  <div class="logo"><span class="ar">AR</span> <span class="mg">Management</span></div>
   <p>Paris, Côte d'Azur et Bruxelles</p>
   <p><a href="mailto:contact@ar-mgmt.fr">contact@ar-mgmt.fr</a></p>
-  <p class="legal">AR Management, SIRET 94440073800026. <a href="mentions-legales.html">Mentions légales</a></p>
+  <p class="legal">AR Management, SIRET 944 400 738 00026. <a href="mentions-legales.html">Mentions légales</a></p>
 </footer>
-<script src="app.js"></script>
 </body>
 </html>
