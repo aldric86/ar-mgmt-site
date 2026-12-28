@@ -103,7 +103,7 @@ td .pick[aria-pressed=true]{background:var(--ink)}
 /* Cadre de travail */
 .frame{padding:clamp(56px,7vw,104px) var(--pad);background:var(--ink);color:#000}
 .frame :focus-visible{outline-color:#000}
-.frame dl{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,104px)}
+.frame dl{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(32px,5vw,80px)}
 .frame dt{font-family:var(--serif);font-size:1.6rem;line-height:1.2;margin-bottom:8px}
 .frame dd{max-width:52ch;color:#3b3b38}
 
@@ -169,7 +169,7 @@ input[type=hidden]{display:none!important}
 @media (max-width:1000px){
   h1{font-size:clamp(2.5rem,8.6vw,5.4rem)}
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero,.booking{grid-template-columns:minmax(0,1fr)}
+  .hero,.booking,.frame dl{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 2px}
